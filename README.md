@@ -96,9 +96,25 @@ curl -s -X POST http://127.0.0.1:8000/predict \
 
 Mật khẩu mặc định chỉ dùng khi phát triển trên máy, cổng DB chỉ mở ở `127.0.0.1`. Nếu triển khai ở nơi khác thì phải đổi mật khẩu này.
 
+## Tải mô hình đã huấn luyện
+
+Repo đã có sẵn mô hình đang dùng (`models/canon_aug/`). Các mô hình khác quá lớn để đưa vào git nên được đặt ở trang [Releases](https://github.com/vankd2307/phishing-url-detector/releases/tag/v1.0):
+
+| Tệp | Nội dung |
+|---|---|
+| `models-canon_aug.zip` | Mô hình đang dùng (CNN + TF-IDF), giống bản trong repo |
+| `models-raw.zip` | CNN đối chứng, cấu hình `raw` |
+| `cnn_canon_aug-previous.zip` | CNN canon_aug bản trước |
+
+Giải nén ở thư mục gốc của project, các tệp sẽ vào đúng thư mục `models/...`. Nếu muốn chạy backend bằng mô hình đối chứng:
+
+```bash
+PHISH_MODEL_DIR=models/raw PHISH_MODEL_KIND=cnn uvicorn backend.app.main:app --port 8000
+```
+
 ## Huấn luyện lại từ đầu
 
-Repo **không kèm dữ liệu** và các mô hình thử nghiệm vì dung lượng quá lớn. Muốn huấn luyện lại thì làm như sau:
+Repo **không kèm dữ liệu** và các lần chạy thử nghiệm (`experiments/runs/`) vì dung lượng quá lớn. Muốn huấn luyện lại thì làm như sau:
 
 1. Tải `malicious_phish.csv` từ Kaggle (link ở trên) và đặt vào `data/raw/malicious_phish.csv`.
 2. Chạy lần lượt:
