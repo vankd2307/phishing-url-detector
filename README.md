@@ -17,6 +17,23 @@ Hai mô hình cho xác suất rồi lấy trung bình: `p = 0,5 × p_CNN + 0,5 �
 
 Backend viết bằng **FastAPI**, lưu lịch sử kiểm tra vào **PostgreSQL**. Giao diện web viết bằng HTML/CSS/JavaScript thuần, do chính backend phục vụ.
 
+## Giao diện
+
+Kết quả kiểm tra một URL lừa đảo: kết luận, thanh điểm chia ba vùng, tách URL để thấy tên miền chính thực sự.
+
+![Kết quả kiểm tra: rất có thể là lừa đảo](docs/images/kiem-tra-lua-dao.png)
+
+<details>
+<summary>Xem thêm: kết quả "Nghi ngờ", trang Lịch sử, trang Cách hoạt động</summary>
+
+![Kết quả kiểm tra: nghi ngờ](docs/images/kiem-tra-nghi-ngo.png)
+
+![Lịch sử kiểm tra](docs/images/lich-su.png)
+
+![Cách hệ thống đánh giá một URL](docs/images/cach-hoat-dong.png)
+
+</details>
+
 ## Kết quả trên tập Test
 
 Dữ liệu: [Malicious URLs Dataset](https://www.kaggle.com/datasets/sid321axn/malicious-urls-dataset) (Kaggle, tệp `malicious_phish.csv`). Chỉ giữ nhãn `benign` và `phishing`, còn 522.157 URL sau khi làm sạch. Dữ liệu chia 80/10/10 **theo tên miền đăng ký**: không tên miền nào có mặt ở hai tập, nên mô hình không thể học thuộc tên miền.
