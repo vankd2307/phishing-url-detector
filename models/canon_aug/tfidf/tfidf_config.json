@@ -1,0 +1,19 @@
+{
+  "format_version": 1,
+  "hashing_vectorizer": {
+    "analyzer": "char",
+    "ngram_range": [
+      1,
+      5
+    ],
+    "lowercase": false,
+    "n_features": 1048576,
+    "alternate_sign": false,
+    "norm": null,
+    "dtype": "float32"
+  },
+  "sublinear_tf": true,
+  "norm": "l2",
+  "intercept": 1.9175308219987979,
+  "idf_dtype": "float32"
+}

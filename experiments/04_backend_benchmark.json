@@ -1,0 +1,46 @@
+{
+  "server": "http://127.0.0.1:8000",
+  "n_requests": 300,
+  "concurrency": 1,
+  "seed": 0,
+  "client": {
+    "python": "3.12.3",
+    "machine": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39"
+  },
+  "health": {
+    "status": "ok",
+    "model_loaded": true,
+    "model_kind": "ensemble",
+    "model_version": "ensemble_canon_aug_w0.5",
+    "database": "ok"
+  },
+  "errors_by_status": {},
+  "roundtrip_ms": {
+    "median": 18.69,
+    "p95": 24.97,
+    "mean": 19.28,
+    "max": 30.28,
+    "n": 300
+  },
+  "server_latency_ms": {
+    "median": 13.7,
+    "p95": 18.39,
+    "mean": 14.18,
+    "max": 25.08,
+    "n": 300
+  },
+  "throughput_req_per_s": 51.3,
+  "saved_to_db": 300,
+  "consistency_vs_evaluation": {
+    "reference": "experiments/runs/ensemble_canon_aug_w0.5/preds_test.npy",
+    "max_abs_diff_probability": 0.0003641589412108903,
+    "label_mismatches_excluding_near_threshold": 0
+  },
+  "history_limit50_roundtrip_ms": {
+    "median": 4.62,
+    "p95": 5.14,
+    "mean": 4.7,
+    "max": 6.18,
+    "n": 20
+  }
+}

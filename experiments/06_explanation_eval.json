@@ -1,0 +1,103 @@
+{
+  "method": "occlusion_token_deletion",
+  "n_per_label": 200,
+  "seed": 0,
+  "n_random_draws": 3,
+  "threshold": 0.5215,
+  "model_version": "ensemble_canon_aug_w0.5",
+  "summary": {
+    "all": {
+      "n_urls": 400,
+      "n_skipped": 68,
+      "k1": {
+        "n": 332,
+        "top_mean_change_pp": 18.21,
+        "random_mean_change_pp": 0.37,
+        "top_flip_rate": 0.2741,
+        "random_flip_rate": 0.0542,
+        "share_top_gt_random": 1.0
+      },
+      "k2": {
+        "n": 203,
+        "top_mean_change_pp": 21.81,
+        "random_mean_change_pp": -0.5,
+        "top_flip_rate": 0.2956,
+        "random_flip_rate": 0.0402,
+        "share_top_gt_random": 0.9655
+      },
+      "k3": {
+        "n": 111,
+        "top_mean_change_pp": 25.16,
+        "random_mean_change_pp": 0.31,
+        "top_flip_rate": 0.2973,
+        "random_flip_rate": 0.024,
+        "share_top_gt_random": 0.964
+      }
+    },
+    "pred_phishing": {
+      "n_urls": 164,
+      "n_skipped": 27,
+      "k1": {
+        "n": 137,
+        "top_mean_change_pp": 22.82,
+        "random_mean_change_pp": 0.94,
+        "top_flip_rate": 0.3796,
+        "random_flip_rate": 0.0681,
+        "share_top_gt_random": 1.0
+      },
+      "k2": {
+        "n": 82,
+        "top_mean_change_pp": 22.4,
+        "random_mean_change_pp": -1.65,
+        "top_flip_rate": 0.2927,
+        "random_flip_rate": 0.0508,
+        "share_top_gt_random": 0.9634
+      },
+      "k3": {
+        "n": 38,
+        "top_mean_change_pp": 30.0,
+        "random_mean_change_pp": -1.91,
+        "top_flip_rate": 0.4211,
+        "random_flip_rate": 0.0351,
+        "share_top_gt_random": 1.0
+      }
+    },
+    "pred_benign": {
+      "n_urls": 236,
+      "n_skipped": 41,
+      "k1": {
+        "n": 195,
+        "top_mean_change_pp": 14.96,
+        "random_mean_change_pp": -0.03,
+        "top_flip_rate": 0.2,
+        "random_flip_rate": 0.0444,
+        "share_top_gt_random": 1.0
+      },
+      "k2": {
+        "n": 121,
+        "top_mean_change_pp": 21.41,
+        "random_mean_change_pp": 0.29,
+        "top_flip_rate": 0.2975,
+        "random_flip_rate": 0.0331,
+        "share_top_gt_random": 0.9669
+      },
+      "k3": {
+        "n": 73,
+        "top_mean_change_pp": 22.64,
+        "random_mean_change_pp": 1.47,
+        "top_flip_rate": 0.2329,
+        "random_flip_rate": 0.0183,
+        "share_top_gt_random": 0.9452
+      }
+    }
+  },
+  "explain_latency_ms": {
+    "median": 12.94,
+    "p95": 137.18,
+    "max": 274.5
+  },
+  "tokens_per_url": {
+    "median": 6.0,
+    "max": 41
+  }
+}

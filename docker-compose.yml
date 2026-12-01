@@ -1,0 +1,31 @@
+# PostgreSQL cho backend. Chạy từ thư mục gốc dự án:
+#   docker compose up -d db        # khởi động
+#   docker compose ps              # trạng thái (healthy = sẵn sàng)
+#   docker compose down            # dừng (dữ liệu vẫn giữ trong volume pgdata)
+#   docker compose down -v         # dừng và XÓA dữ liệu
+#
+# Cổng chỉ mở trên 127.0.0.1 nên máy khác trong mạng không kết nối được.
+# Mật khẩu mặc định chỉ dùng cho phát triển; đổi bằng biến POSTGRES_PASSWORD (tệp .env).
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: phishing-db
+    environment:
+      POSTGRES_DB: phishing
+      POSTGRES_USER: phishing
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-phishing_dev}
+      TZ: UTC
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./backend/sql/init.sql:/docker-entrypoint-initdb.d/01_init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U phishing -d phishing"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  pgdata:

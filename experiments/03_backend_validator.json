@@ -1,0 +1,52 @@
+{
+  "train": {
+    "n": 417725,
+    "rejected": 3472,
+    "rejected_rate": 0.008312,
+    "rejected_benign": 3177,
+    "benign_total": 342458,
+    "rejected_phishing": 295,
+    "phishing_total": 75267,
+    "rejected_phishing_rate": 0.003919,
+    "by_reason": {
+      "invalid_host:leading_quote|benign": 3175,
+      "invalid_host:leading_quote|phishing": 224,
+      "invalid_host:binary_garbage|phishing": 65,
+      "invalid_host:no_dot|phishing": 4,
+      "invalid_host:no_dot|benign": 2,
+      "unsupported_scheme|phishing": 2
+    }
+  },
+  "val": {
+    "n": 52216,
+    "rejected": 306,
+    "rejected_rate": 0.00586,
+    "rejected_benign": 216,
+    "benign_total": 42807,
+    "rejected_phishing": 90,
+    "phishing_total": 9409,
+    "rejected_phishing_rate": 0.009565,
+    "by_reason": {
+      "invalid_host:leading_quote|benign": 216,
+      "invalid_host:leading_quote|phishing": 84,
+      "invalid_host:binary_garbage|phishing": 4,
+      "invalid_host:no_dot|phishing": 2
+    }
+  },
+  "test": {
+    "n": 52216,
+    "rejected": 209,
+    "rejected_rate": 0.004003,
+    "rejected_benign": 174,
+    "benign_total": 42807,
+    "rejected_phishing": 35,
+    "phishing_total": 9409,
+    "rejected_phishing_rate": 0.00372,
+    "by_reason": {
+      "invalid_host:leading_quote|benign": 173,
+      "invalid_host:leading_quote|phishing": 30,
+      "invalid_host:binary_garbage|phishing": 5,
+      "invalid_host:binary_garbage|benign": 1
+    }
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "raw_file": "data/raw/malicious_phish.csv",
+  "raw_sha256": "d83ce942075dd63ed4d11560cfdcd9d512caa3d680e292f22cab484e8f074d01",
+  "seed": 42,
+  "cleaning": {
+    "0_raw_rows": 651191,
+    "0_raw_label_counts": {
+      "benign": 428103,
+      "defacement": 96457,
+      "phishing": 94111,
+      "malware": 32520
+    },
+    "1_dropped_missing": 0,
+    "2_dropped_invalid": {
+      "too_long": 2
+    },
+    "3_conflict_unique_urls": 6,
+    "3_conflict_combos": {
+      "benign + phishing": 6
+    },
+    "3_dropped_conflict_rows": 12,
+    "3_phishing_with_other_malicious_label": 0,
+    "4_option_a_rows_before_dedup": 522200,
+    "4_option_a_counts_before_dedup": {
+      "benign": 428095,
+      "phishing": 94105
+    },
+    "5_dropped_duplicates": 43,
+    "6_final_rows": 522157,
+    "6_final_counts": {
+      "benign(0)": 428072,
+      "phishing(1)": 94085
+    },
+    "6_final_ratio_benign_per_phishing": 4.55
+  },
+  "split": {
+    "splits": {
+      "train": {
+        "rows": 417725,
+        "share_of_total": 0.8,
+        "benign": 342458,
+        "phishing": 75267,
+        "phishing_rate": 0.1802,
+        "domains": 116815
+      },
+      "val": {
+        "rows": 52216,
+        "share_of_total": 0.1,
+        "benign": 42807,
+        "phishing": 9409,
+        "phishing_rate": 0.1802,
+        "domains": 14464
+      },
+      "test": {
+        "rows": 52216,
+        "share_of_total": 0.1,
+        "benign": 42807,
+        "phishing": 9409,
+        "phishing_rate": 0.1802,
+        "domains": 14580
+      }
+    },
+    "domain_overlap": {
+      "train&val": 0,
+      "train&test": 0,
+      "val&test": 0
+    },
+    "top_domains": [
+      {
+        "domain": "wikipedia.org",
+        "rows": 13422,
+        "phishing": 548,
+        "split": "val",
+        "share_of_total": 0.0257
+      },
+      {
+        "domain": "youtube.com",
+        "rows": 8633,
+        "phishing": 7,
+        "split": "test",
+        "share_of_total": 0.0165
+      },
+      {
+        "domain": "facebook.com",
+        "rows": 8332,
+        "phishing": 11,
+        "split": "train",
+        "share_of_total": 0.016
+      },
+      {
+        "domain": "blogspot.com",
+        "rows": 8258,
+        "phishing": 447,
+        "split": "train",
+        "share_of_total": 0.0158
+      },
+      {
+        "domain": "yahoo.com",
+        "rows": 5805,
+        "phishing": 685,
+        "split": "train",
+        "share_of_total": 0.0111
+      },
+      {
+        "domain": "linkedin.com",
+        "rows": 5024,
+        "phishing": 3,
+        "split": "train",
+        "share_of_total": 0.0096
+      },
+      {
+        "domain": "amazon.com",
+        "rows": 4764,
+        "phishing": 42,
+        "split": "train",
+        "share_of_total": 0.0091
+      },
+      {
+        "domain": "imdb.com",
+        "rows": 3471,
+        "phishing": 1,
+        "split": "train",
+        "share_of_total": 0.0066
+      },
+      {
+        "domain": "ietf.org",
+        "rows": 3212,
+        "phishing": 3212,
+        "split": "train",
+        "share_of_total": 0.0062
+      },
+      {
+        "domain": "myspace.com",
+        "rows": 3021,
+        "phishing": 7,
+        "split": "train",
+        "share_of_total": 0.0058
+      },
+      {
+        "domain": "mylife.com",
+        "rows": 2822,
+        "phishing": 0,
+        "split": "train",
+        "share_of_total": 0.0054
+      },
+      {
+        "domain": "answers.com",
+        "rows": 2476,
+        "phishing": 0,
+        "split": "train",
+        "share_of_total": 0.0047
+      },
+      {
+        "domain": "ancestry.com",
+        "rows": 2438,
+        "phishing": 8,
+        "split": "train",
+        "share_of_total": 0.0047
+      },
+      {
+        "domain": "manta.com",
+        "rows": 2075,
+        "phishing": 0,
+        "split": "train",
+        "share_of_total": 0.004
+      },
+      {
+        "domain": "wn.com",
+        "rows": 2022,
+        "phishing": 0,
+        "split": "train",
+        "share_of_total": 0.0039
+      }
+    ],
+    "n_domains_total": 145859
+  },
+  "seconds": 88.9
+}

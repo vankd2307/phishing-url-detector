@@ -1,0 +1,65 @@
+{
+  "threshold": 0.5215,
+  "model_version": "ensemble_canon_aug_w0.5",
+  "n_test": 52216,
+  "n_accepted": 52007,
+  "rejected_by_code": {
+    "invalid_host": 209
+  },
+  "max_abs_diff": 0.0005919746767975576,
+  "p99_abs_diff": 0.00015552514343889287,
+  "n_diff_gt_1e-4": 1595,
+  "label_flips": 1,
+  "flip_examples": [
+    {
+      "test_index": 12246,
+      "ref": 0.5215207934379578,
+      "backend": 0.5214601329932184,
+      "label": 1
+    }
+  ],
+  "metrics_accepted_backend_path": {
+    "threshold": 0.5215,
+    "accuracy": 0.8947,
+    "precision": 0.6828,
+    "recall": 0.7769,
+    "f1": 0.7268,
+    "fpr": 0.0794,
+    "roc_auc": 0.948,
+    "pr_auc": 0.8209,
+    "tp": 7283,
+    "fp": 3384,
+    "fn": 2091,
+    "tn": 39249
+  },
+  "metrics_accepted_evaluation_preds": {
+    "threshold": 0.5215,
+    "accuracy": 0.8947,
+    "precision": 0.6828,
+    "recall": 0.777,
+    "f1": 0.7269,
+    "fpr": 0.0794,
+    "roc_auc": 0.948,
+    "pr_auc": 0.8209,
+    "tp": 7284,
+    "fp": 3384,
+    "fn": 2090,
+    "tn": 39249
+  },
+  "metrics_all_evaluation_preds": {
+    "threshold": 0.5215,
+    "accuracy": 0.8946,
+    "precision": 0.6822,
+    "recall": 0.7767,
+    "f1": 0.7264,
+    "fpr": 0.0795,
+    "roc_auc": 0.9479,
+    "pr_auc": 0.8207,
+    "tp": 7308,
+    "fp": 3405,
+    "fn": 2101,
+    "tn": 39402
+  },
+  "seconds": 579.9,
+  "ms_per_url": 11.151
+}

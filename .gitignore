@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+.env.*
+
+# Experiments, logs, data (too large for GitHub)
+experiments/runs/
+logs/
+data/raw/
+data/processed/
+
+# Old / large models (keep the production model in models/canon_aug)
+models/raw/
+models/canon_aug/previous/
+
+# Large binary artifacts
+*.npy
+*.h5
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

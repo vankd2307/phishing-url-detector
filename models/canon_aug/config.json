@@ -1,0 +1,12 @@
+{
+  "variant": "canon_aug",
+  "canonicalize_for_model": true,
+  "threshold": 0.5362,
+  "max_len": 256,
+  "head": "gmp",
+  "params": 851329,
+  "seed": 42,
+  "tensorflow": "2.21.0",
+  "source_run": "experiments/runs/cnn_canon_aug_B1",
+  "val_pr_auc": 0.7194
+}

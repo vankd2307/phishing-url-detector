@@ -1,0 +1,56 @@
+{
+  "variant": "canon_aug",
+  "min_freq": 5,
+  "max_len_rule": "nhỏ nhất trong [128, 200, 256, 300, 384] giữ trọn >= 99% URL train",
+  "max_len": 256,
+  "train_coverage_by_candidate": {
+    "128": 0.9627,
+    "200": 0.9865,
+    "256": 0.9928,
+    "300": 0.9948,
+    "384": 0.9993
+  },
+  "train_distinct_chars": 240,
+  "vocab_chars": 227,
+  "embedding_rows(vocab_size)": 229,
+  "top_chars": [
+    "e",
+    "o",
+    "a",
+    "t",
+    "i",
+    "c",
+    "s",
+    "/",
+    "r",
+    "n",
+    "m",
+    ".",
+    "l",
+    "-",
+    "d",
+    "p",
+    "h",
+    "u",
+    "g",
+    "b"
+  ],
+  "train": {
+    "rows": 497989,
+    "truncated_share": 0.0072,
+    "unk_share_of_chars": 1e-06,
+    "rows_with_unk": 18
+  },
+  "val": {
+    "rows": 52216,
+    "truncated_share": 0.0025,
+    "unk_share_of_chars": 0.0,
+    "rows_with_unk": 1
+  },
+  "test": {
+    "rows": 52216,
+    "truncated_share": 0.0036,
+    "unk_share_of_chars": 1e-06,
+    "rows_with_unk": 1
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "mode": "default",
+  "tensorflow": "2.21.0",
+  "gpus": [
+    "/physical_device:GPU:0"
+  ],
+  "tf32_enabled": true,
+  "n": 300,
+  "threshold": 0.5215,
+  "maxdiff_ensemble_single_vs_ref": 0.0001821595283213462,
+  "maxdiff_cnn_single_vs_ref": 0.0003643035888671875,
+  "maxdiff_cnn_batch_vs_ref": 5.960464477539063e-08,
+  "maxdiff_cnn_single_vs_batch": 0.0003642439842224121,
+  "maxdiff_tfidf_vs_ref": 2.9786943578358205e-08,
+  "maxdiff_ref_formula": 2.9802322387695312e-08,
+  "n_cnn_single_diff_gt_1e-5": 58,
+  "label_flips_vs_ref": []
+}

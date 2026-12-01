@@ -1,0 +1,103 @@
+{
+  "format_version": 2,
+  "generated_at": "2026-11-29T06:57:38+00:00",
+  "model_version": "ensemble_canon_aug_w0.5",
+  "combination": {
+    "formula": "p = w * p_cnn + (1 - w) * p_tfidf",
+    "w": 0.5,
+    "cnn_run": "cnn_canon_aug_B1",
+    "tfidf_run": "baseline_tfidf_lr_canon_aug"
+  },
+  "thresholds": {
+    "low": 0.35,
+    "high": 0.85,
+    "max_fpr_red": 0.02,
+    "max_fnr_green": 0.15,
+    "selected_on": "validation",
+    "optimal_low": 0.346,
+    "optimal_high": 0.846,
+    "round_to": 2
+  },
+  "data": {
+    "name": "Malicious URLs Dataset (Kaggle, tệp malicious_phish.csv)",
+    "labels": "benign (0) và phishing (1); bỏ defacement và malware",
+    "clean_urls": 522157,
+    "train": 417725,
+    "val": 52216,
+    "test": 52216,
+    "split": "80/10/10 theo tên miền đăng ký: không tên miền nào có mặt ở hai tập"
+  },
+  "val": {
+    "fpr_red": 0.0189,
+    "fnr_green": 0.1522,
+    "gray_share": 0.1897
+  },
+  "test": {
+    "n": 52007,
+    "rejected_by_validator": 209,
+    "counts": {
+      "benign": {
+        "benign": 37045,
+        "suspicious": 5087,
+        "phishing": 501
+      },
+      "phishing": {
+        "benign": 1107,
+        "suspicious": 4057,
+        "phishing": 4210
+      }
+    },
+    "fpr_red": 0.0118,
+    "recall_red": 0.4491,
+    "precision_red": 0.8937,
+    "fnr_green": 0.1181,
+    "npv_green": 0.971,
+    "benign_green": 0.8689,
+    "gray_share": 0.1758,
+    "benign_gray": 0.1193,
+    "phishing_gray": 0.4328,
+    "phishing_share_in_gray": 0.4437,
+    "benign_warned": 0.1311,
+    "phishing_warned": 0.8819,
+    "roc_auc": 0.948,
+    "pr_auc": 0.8209,
+    "source": "experiments/07_backend_two_thresholds.json"
+  },
+  "single_threshold_test": {
+    "threshold": 0.5215,
+    "fpr": 0.0794,
+    "fnr": 0.2231,
+    "precision": 0.6828,
+    "recall": 0.7769
+  },
+  "benign_homepage": {
+    "domain": {
+      "n": 9982,
+      "rejected_by_validator": 34,
+      "benign": 0.696,
+      "suspicious": 0.2986,
+      "phishing": 0.0054
+    },
+    "www.domain": {
+      "n": 9982,
+      "rejected_by_validator": 34,
+      "benign": 0.696,
+      "suspicious": 0.2986,
+      "phishing": 0.0054
+    },
+    "https://www.domain/": {
+      "n": 9982,
+      "rejected_by_validator": 34,
+      "benign": 0.9153,
+      "suspicious": 0.0836,
+      "phishing": 0.0011
+    }
+  },
+  "latency": {
+    "roundtrip_median_ms": 18.69,
+    "server_median_ms": 13.7,
+    "throughput_req_per_s": 51.3,
+    "hardware": "Laptop, GPU NVIDIA RTX 2050, WSL2",
+    "source": "experiments/04_backend_benchmark.json"
+  }
+}

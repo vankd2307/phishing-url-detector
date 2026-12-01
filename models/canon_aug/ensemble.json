@@ -1,0 +1,25 @@
+{
+  "type": "weighted_average",
+  "formula": "p = w * p_cnn + (1 - w) * p_tfidf",
+  "w": 0.5,
+  "threshold": 0.5215,
+  "variant": "canon_aug",
+  "canonicalize_for_model": true,
+  "cnn_model": "model.keras",
+  "tfidf_dir": "tfidf",
+  "cnn_run": "cnn_canon_aug_B1",
+  "tfidf_run": "baseline_tfidf_lr_canon_aug",
+  "source_run": "experiments/runs/ensemble_canon_aug_w0.5",
+  "val_pr_auc": 0.753,
+  "thresholds": {
+    "low": 0.35,
+    "high": 0.85,
+    "optimal_low": 0.346,
+    "optimal_high": 0.846,
+    "round_to": 2,
+    "max_fpr_red": 0.02,
+    "max_fnr_green": 0.15,
+    "selected_on": "validation",
+    "source": "experiments/runs/ensemble_canon_aug_w0.5/two_thresholds.json"
+  }
+}

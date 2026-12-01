@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kiểm tra một đường link có dấu hiệu lừa đảo (phishing) hay không bằng mô hình học máy. Hệ thống chỉ phân tích chuỗi URL, không mở trang web.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#EEF1F4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121922" media="(prefers-color-scheme: dark)">
+  <title>Soi URL – Kiểm tra link lừa đảo</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/BeVietnamPro-Regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="app.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Bỏ qua, tới nội dung chính</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#/" aria-label="Soi URL, về trang kiểm tra">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect width="32" height="32" rx="7" class="brand-mark-bg"/>
+          <rect x="6" y="18" width="20" height="6" rx="1.5" class="brand-mark-hl"/>
+          <path d="M13.2 18.8l-1.6 1.6a3.4 3.4 0 0 1-4.8-4.8l3.2-3.2a3.4 3.4 0 0 1 4.8 0M18.8 13.2l1.6-1.6a3.4 3.4 0 0 1 4.8 4.8l-3.2 3.2a3.4 3.4 0 0 1-4.8 0M13 19l6-6" class="brand-mark-link"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Soi URL</span>
+          <span class="brand-tag">Phát hiện link lừa đảo bằng học máy</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Điều hướng chính">
+        <a href="#/" data-route="check">Kiểm tra</a>
+        <a href="#/lich-su" data-route="history">Lịch sử</a>
+        <a href="#/cach-hoat-dong" data-route="about">Cách hoạt động</a>
+      </nav>
+      <p class="status" id="status" role="status" aria-live="polite" data-state="unknown">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="status-text">Đang kết nối…</span>
+      </p>
+    </div>
+  </header>
+
+  <main id="main" class="container" tabindex="-1">
+
+    <!-- Màn hình 1: kiểm tra URL -->
+    <section class="view" id="view-check" data-view="check" aria-labelledby="check-title">
+      <div class="intro">
+        <h1 id="check-title" tabindex="-1">Kiểm tra một đường link trước khi bấm vào</h1>
+        <p class="lede">Dán URL bạn nhận được qua email, tin nhắn hay mạng xã hội. Hệ thống phân tích chuỗi ký tự của URL bằng mô hình học máy và không mở trang web đó.</p>
+      </div>
+
+      <form class="check-form" id="check-form" novalidate>
+        <label class="field-label" for="url-input">URL cần kiểm tra</label>
+        <div class="input-row">
+          <div class="input-wrap">
+            <input id="url-input" name="url" type="text" inputmode="url" autocomplete="off"
+                   autocapitalize="off" spellcheck="false" maxlength="4096"
+                   placeholder="Ví dụ: https://example.com/dang-nhap" aria-describedby="url-hint">
+            <button type="button" class="input-clear" id="url-clear" aria-label="Xóa nội dung ô nhập" hidden>
+              <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 5l10 10M15 5L5 15"/></svg>
+            </button>
+          </div>
+          <button type="submit" class="btn btn-primary" id="check-btn">
+            <span class="btn-label">Kiểm tra</span>
+            <span class="spinner" aria-hidden="true"></span>
+          </button>
+        </div>
+        <p class="field-hint" id="url-hint">Có hoặc không có http:// đều được. Tối đa 2.048 ký tự.</p>
+      </form>
+
+      <div class="alert" id="check-error" role="alert" hidden></div>
+
+      <article class="result" id="result" hidden aria-labelledby="verdict-title"></article>
+
+      <section class="recent" id="recent" aria-labelledby="recent-title" hidden>
+        <div class="section-head">
+          <h2 id="recent-title">Vừa kiểm tra</h2>
+          <a href="#/lich-su" class="text-link">Xem toàn bộ lịch sử</a>
+        </div>
+        <ol class="recent-list" id="recent-list"></ol>
+      </section>
+    </section>
+
+    <!-- Màn hình 2: lịch sử -->
+    <section class="view" id="view-history" data-view="history" aria-labelledby="history-title" hidden>
+      <div class="intro intro--compact">
+        <h1 id="history-title" tabindex="-1">Lịch sử kiểm tra</h1>
+        <p class="lede" id="history-summary">Đang tải…</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="segmented" role="radiogroup" aria-label="Lọc theo kết luận" id="history-filter">
+          <button type="button" role="radio" aria-checked="true" data-filter="">Tất cả</button>
+          <button type="button" role="radio" aria-checked="false" data-filter="phishing">Lừa đảo</button>
+          <button type="button" role="radio" aria-checked="false" data-filter="suspicious">Nghi ngờ</button>
+          <button type="button" role="radio" aria-checked="false" data-filter="benign">An toàn</button>
+        </div>
+        <button type="button" class="btn btn-quiet" id="history-refresh">
+          <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M16 10a6 6 0 1 1-1.8-4.3M16 3.5v3.3h-3.3"/></svg>
+          Tải lại
+        </button>
+      </div>
+
+      <div class="alert" id="history-error" role="alert" hidden></div>
+
+      <div class="table-wrap" id="history-table-wrap">
+        <table class="history-table" id="history-table">
+          <caption class="visually-hidden">Các lần kiểm tra URL, mới nhất ở trên</caption>
+          <thead>
+            <tr>
+              <th scope="col">Thời điểm</th>
+              <th scope="col">URL</th>
+              <th scope="col">Kết luận</th>
+              <th scope="col" class="num">Điểm phishing</th>
+              <th scope="col"><span class="visually-hidden">Thao tác</span></th>
+            </tr>
+          </thead>
+          <tbody id="history-body"></tbody>
+        </table>
+      </div>
+
+      <div class="empty" id="history-empty" hidden></div>
+
+      <nav class="pager" id="history-pager" aria-label="Phân trang lịch sử" hidden>
+        <button type="button" class="btn btn-quiet" id="page-prev">Trang trước</button>
+        <span class="pager-info" id="page-info" aria-live="polite"></span>
+        <button type="button" class="btn btn-quiet" id="page-next">Trang sau</button>
+      </nav>
+    </section>
+
+    <!-- Màn hình 3: cách hoạt động -->
+    <section class="view" id="view-about" data-view="about" aria-labelledby="about-title" hidden>
+      <div class="intro intro--compact">
+        <h1 id="about-title" tabindex="-1">Cách hệ thống đánh giá một URL</h1>
+        <p class="lede">Hệ thống không tra cứu danh sách đen. Hai mô hình học máy đọc chuỗi ký tự của URL và cho điểm mức độ giống các URL lừa đảo đã học.</p>
+      </div>
+
+      <ol class="steps">
+        <li>
+          <h2>Kiểm tra định dạng</h2>
+          <p>Chỉ nhận địa chỉ trang web (http, https hoặc không ghi giao thức), có tên miền hoặc địa chỉ IP hợp lệ, dài không quá 2.048 ký tự. Các dạng như <code>javascript:</code> hay <code>file:</code> bị từ chối.</p>
+        </li>
+        <li>
+          <h2>Chuẩn hóa</h2>
+          <p>Bỏ <code>http://</code>, <code>https://</code> và <code>www.</code> ở đầu, giữ nguyên chữ hoa, chữ thường. Bước này giống hệt lúc huấn luyện, để mô hình không dựa vào cách viết giao thức mà đánh giá sai.</p>
+        </li>
+        <li>
+          <h2>Hai mô hình cho điểm</h2>
+          <p>Mạng nơ-ron tích chập mức ký tự (CNN) đọc lần lượt từng ký tự và nhận ra các cụm ký tự hay gặp trong link lừa đảo. Mô hình TF-IDF kết hợp hồi quy logistic chấm điểm dựa trên các cụm 1 đến 5 ký tự liên tiếp.</p>
+        </li>
+        <li>
+          <h2>Kết hợp hai điểm</h2>
+          <p id="about-formula">Điểm phishing cuối cùng là trung bình của hai điểm.</p>
+        </li>
+        <li>
+          <h2>Ba mức kết luận</h2>
+          <p id="about-levels">Hai ngưỡng chia điểm phishing thành ba mức: an toàn, nghi ngờ và rất có thể là lừa đảo.</p>
+        </li>
+        <li>
+          <h2>Lưu lịch sử</h2>
+          <p>Mỗi lần kiểm tra được lưu vào cơ sở dữ liệu PostgreSQL để xem lại ở trang Lịch sử.</p>
+        </li>
+      </ol>
+
+      <section class="about-block" id="about-metrics" aria-labelledby="metrics-title">
+        <h2 id="metrics-title">Độ chính xác đã đo</h2>
+        <p class="muted" id="metrics-intro">Đang tải số liệu…</p>
+        <div id="metrics-content"></div>
+      </section>
+
+      <section class="about-block" aria-labelledby="limits-title">
+        <h2 id="limits-title">Giới hạn cần biết</h2>
+        <div class="prose" id="limits-content">
+          <p>Mô hình chỉ nhìn chuỗi URL. Nó không mở trang, không xem trang có ô nhập mật khẩu giả hay không, nên một trang lừa đảo đặt trên tên miền trông bình thường vẫn có thể lọt qua.</p>
+          <p>Dữ liệu huấn luyện là bộ Malicious URLs Dataset trên Kaggle, được ghép từ nhiều nguồn với phần lõi là bộ ISCX-URL-2016. Các kiểu link lừa đảo xuất hiện sau thời điểm thu thập có thể chưa được học.</p>
+          <p>Điểm phishing cho biết URL giống dữ liệu lừa đảo đã học đến mức nào, không phải xác suất chính xác theo nghĩa thống kê. Kết luận “an toàn” nghĩa là mô hình không thấy dấu hiệu lừa đảo trong chuỗi URL, không bảo đảm trang an toàn tuyệt đối. Mức “nghi ngờ” không phải lỗi của hệ thống: đó là những link mà mô hình không đủ chắc chắn để xếp vào một trong hai phía.</p>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Đồ án tốt nghiệp ngành An toàn thông tin. Kết quả chỉ mang tính tham khảo.</p>
+      <p id="footer-model" class="muted"></p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
