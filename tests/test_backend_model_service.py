@@ -166,7 +166,7 @@ def test_model_card_loaded_only_when_matching(tmp_path, caplog):
     assert _load(d).card == {"model_version": "ensemble_canon_aug_w0.5", "x": 1}
     (d / "model_card.json").write_text(json.dumps({"model_version": "mo_hinh_cu"}))
     assert _load(d).card is None  # thẻ của mô hình khác: bỏ qua
-    (d / "model_card.json").write_text("{hỏng")
+    (d / "model_card.json").write_text("{hỏng", encoding="utf-8")
     assert _load(d).card is None  # thẻ hỏng không làm hỏng việc nạp mô hình
     (d / "model_card.json").unlink()
     assert _load(d).card is None

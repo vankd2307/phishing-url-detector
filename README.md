@@ -106,11 +106,23 @@ Repo đã có sẵn mô hình đang dùng (`models/canon_aug/`). Các mô hình 
 | `models-raw.zip` | CNN đối chứng, cấu hình `raw` |
 | `cnn_canon_aug-previous.zip` | CNN canon_aug bản trước |
 
-Giải nén ở thư mục gốc của project, các tệp sẽ vào đúng thư mục `models/...`. Nếu muốn chạy backend bằng mô hình đối chứng:
+Giải nén ở thư mục gốc của project, các tệp sẽ vào đúng thư mục `models/...`.
+
+Backend chỉ phục vụ mô hình cấu hình `canon_aug`. Mô hình `raw` và bản `previous` dùng để đối chiếu và đánh giá, không chạy được bằng backend. Lý do: mô hình `raw` học theo dạng URL gốc nên báo nhầm rất nhiều khi người dùng thêm hoặc bớt `https://` (xem [experiments/runs_summary.md](experiments/runs_summary.md)).
+
+Các biến môi trường ở phần trên có thể đặt như sau:
 
 ```bash
-PHISH_MODEL_DIR=models/raw PHISH_MODEL_KIND=cnn uvicorn backend.app.main:app --port 8000
+# Linux / macOS / WSL
+PHISH_MODEL_KIND=cnn uvicorn backend.app.main:app --port 8000
 ```
+
+```powershell
+# Windows PowerShell
+$env:PHISH_MODEL_KIND="cnn"; uvicorn backend.app.main:app --port 8000
+```
+
+(`PHISH_MODEL_KIND=cnn`: chỉ dùng CNN, không kết hợp TF-IDF.)
 
 ## Huấn luyện lại từ đầu
 
@@ -154,4 +166,4 @@ Huấn luyện CNN bằng GPU trên Windows phải chạy trong **WSL2**, vì Te
 
 Đây là đồ án tốt nghiệp. Hệ thống chỉ là công cụ hỗ trợ cảnh báo, không đảm bảo phát hiện đúng 100%. Mọi URL nằm ở mức "Nghi ngờ" nên được người dùng kiểm tra thêm.
 
-Phông chữ Be Vietnam Pro và JetBrains Mono dùng theo giấy phép SIL Open Font License (xem `frontend/fonts/`).
+Mã nguồn phát hành theo giấy phép [MIT](LICENSE). Phông chữ Be Vietnam Pro và JetBrains Mono dùng theo giấy phép SIL Open Font License (xem `frontend/fonts/`).
